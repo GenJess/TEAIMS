@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Rocket, ArrowRight, Loader2, ChevronDown, ChevronUp, Plus, Sparkles, MessageSquare, FileText, ArrowLeft, LogOut } from 'lucide-react';
+import { Rocket, ArrowRight, Loader2, ChevronDown, ChevronUp, Plus, Sparkles, MessageSquare, FileText, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -26,7 +26,7 @@ export type ActivityEvent = {
 };
 
 const Startup = () => {
-  const { user, signOut } = useAuth();
+  const { user } = useAuth();
   const [ideas, setIdeas] = useState<StartupIdea[]>([]);
   const [activeIdea, setActiveIdea] = useState<StartupIdea | null>(null);
   const [agentMessages, setAgentMessages] = useState<Record<string, Message[]>>({});
@@ -291,19 +291,23 @@ const Startup = () => {
 
       {!activeIdea ? (
         <div className="flex-1 flex items-center justify-center">
-          <div className="text-center max-w-md px-4">
-            <div className="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto mb-6">
-              <Rocket className="w-7 h-7 text-primary" />
+          {loading ? (
+            <Loader2 className="w-5 h-5 animate-spin text-muted-foreground" />
+          ) : (
+            <div className="text-center max-w-md px-4">
+              <div className="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto mb-6">
+                <Rocket className="w-7 h-7 text-primary" />
+              </div>
+              <h2 className="text-lg font-semibold text-foreground mb-2">Launch Your Startup</h2>
+              <p className="text-sm text-muted-foreground mb-6">
+                Chat with your AI Chief of Staff, then watch expert agents create technical specs,
+                business plans, and competitive analysis.
+              </p>
+              <Button onClick={() => setShowNewDialog(true)} className="gap-2">
+                <Plus className="w-4 h-4" /> New Idea
+              </Button>
             </div>
-            <h2 className="text-lg font-semibold text-foreground mb-2">Launch Your Startup</h2>
-            <p className="text-sm text-muted-foreground mb-6">
-              Chat with your AI Chief of Staff, then watch expert agents create technical specs, 
-              business plans, and competitive analysis.
-            </p>
-            <Button onClick={() => setShowNewDialog(true)} className="gap-2">
-              <Plus className="w-4 h-4" /> New Idea
-            </Button>
-          </div>
+          )}
         </div>
       ) : (
         <div className="flex-1 flex flex-col overflow-hidden">

@@ -60,7 +60,11 @@ const Judgement = () => {
 
   const fetchRules = async () => {
     const { data } = await supabase.from('judgement_rules').select('*').order('category').order('created_at');
-    if (data) setRules(data as unknown as JudgementRule[]);
+    if (data) {
+      setRules(data as unknown as JudgementRule[]);
+      const categories = [...new Set((data as unknown as JudgementRule[]).map(r => r.category))];
+      setExpandedCategories(new Set(categories));
+    }
   };
 
   const makeDecision = async () => {

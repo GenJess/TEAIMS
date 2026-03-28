@@ -112,7 +112,7 @@ const AgentChat = ({
         )}
         {messages.map((msg, i) => (
           <div
-            key={i}
+            key={`${msg.role}-${i}-${msg.content.slice(0, 20)}`}
             className={`flex gap-2 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
           >
             {msg.role === 'assistant' && (
