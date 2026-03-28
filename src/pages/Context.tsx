@@ -117,6 +117,7 @@ const Context = () => {
   };
 
   const deleteFile = async (file: ContextFile) => {
+    if (!window.confirm(`Delete "${file.title}"? This cannot be undone.`)) return;
     const { error } = await supabase.from('context_files').delete().eq('id', file.id);
     if (error) { toast.error(error.message); return; }
     setFiles(prev => prev.filter(f => f.id !== file.id));

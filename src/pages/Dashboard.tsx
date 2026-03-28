@@ -185,7 +185,7 @@ const Dashboard = () => {
             <h2 className="text-sm font-semibold text-foreground uppercase tracking-wider">Featured Spec</h2>
           </div>
           
-          <Link to="/spec">
+          <Link to="/squad">
             <Card variant="trace" className="p-8 group">
               <div className="flex flex-col md:flex-row md:items-center gap-6">
                 <div className="flex-shrink-0">
